@@ -14,12 +14,6 @@ import com.example.model.DiaryCard
             parentColumns = ["diary_id"],
             childColumns = ["diary_id"],
             onDelete = ForeignKey.CASCADE
-        ),
-        ForeignKey(
-            entity = EmotionEntity::class,
-            parentColumns = ["emotion_id"],
-            childColumns = ["emotion_id"],
-            onDelete = androidx.room.ForeignKey.CASCADE
         )
     ]
 )
@@ -30,12 +24,21 @@ data class DiaryCardEntity(
     val diaryCardId: Int = 0,
     @ColumnInfo(name = "diary_id")
     val diaryId: Int,
-    @ColumnInfo(name = "emotion_id")
-    val emotionId: Int,
     @ColumnInfo(name = "created_time")
     val createdTime: String,
     @ColumnInfo(name = "updated_time")
     val updatedTime: String,
+    @ColumnInfo(name = "emotion_name")
+    val emotionName: String,
     val synced: Boolean,
     val content: String?,
+)
+
+fun DiaryCardEntity.asExternalModel() = DiaryCard(
+    diaryCardId = diaryCardId,
+    createdTime = createdTime,
+    updatedTime = updatedTime,
+    emotionName = emotionName,
+    synced = synced,
+    content = content,
 )

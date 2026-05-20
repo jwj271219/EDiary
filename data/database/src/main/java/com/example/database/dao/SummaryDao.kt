@@ -18,9 +18,6 @@ interface SummaryDao {
     @Update
     suspend fun updateSummary(summary: SummaryEntity)
 
-    @Delete
-    suspend fun deleteSummary(summary: SummaryEntity)
-
     @Query("SELECT * FROM summary WHERE summary_id = :summaryId")
     fun getSummary(summaryId: Int): Flow<SummaryEntity>
 

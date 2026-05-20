@@ -17,9 +17,6 @@ interface EmotionDao {
     @Update
     suspend fun updateEmotion(emotion: EmotionEntity)
 
-    @Delete
-    suspend fun deleteEmotion(emotion: EmotionEntity)
-
     @Query("SELECT * FROM emotion WHERE emotion_id = :emotionId")
     fun getEmotion(emotionId: Int): Flow<EmotionEntity>
 
